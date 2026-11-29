@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 34" fill="none" aria-hidden="true">
+  <!-- Source: SAKK Web3 frontend index.html brand mark and brass color token -->
+  <defs>
+    <linearGradient id="sakk-g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#DDB35E"/>
+      <stop offset="1" stop-color="#C9A24E"/>
+    </linearGradient>
+  </defs>
+  <rect width="34" height="34" rx="10" fill="url(#sakk-g)"/>
+  <text x="17" y="24" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="19" font-weight="700" fill="#1A1306">S</text>
+</svg>
