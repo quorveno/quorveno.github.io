@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://quorveno.vercel.app/sitemap.xml
