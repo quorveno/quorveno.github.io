@@ -86,7 +86,7 @@ All 25 unique projects found in the bounded audit. Duplicate folders are exclude
 - **Strongest decision:** the moderation proxy is the only writer of moderated chat and returns `503` when its Python dependency is unavailable. A failed safety check is treated as unsafe, not skipped.
 - **Also notable:** authorization lives in RLS, not hidden buttons; the Python client has an offline crisis fallback.
 - **Caveat:** latest migrations are uncommitted; test files were not executed. No live demo was verified.
-- **Public link:** `https://github.com/topixyoussef-lab/steadfast`
+- **Public link:** `https://github.com/quorveno/steadfast`
 
 ### 3.2 AXON Desktop — 86/100
 
@@ -178,11 +178,11 @@ GitHub account `topixyoussef-lab` shows 17 public repositories. Repos connected 
 
 ## 7. Information deliberately left blank
 
-- **Name:** `Youssef Topix` is inferred from a local CV filename and the GitHub handle. It needs explicit confirmation before publishing.
-- **Email:** blank — no verified address was used.
-- **LinkedIn:** blank — no verified profile found. An unrelated `linkedin.com/in/luxury` string inside a generated OSINT report was not used.
+- **Name:** `Youssef Quorveno` was supplied by the owner as `Youssef Quorveno` / `Quorveno`.
+- **Email:** `quorveno@gmail.com` supplied by the owner.
+- **LinkedIn:** `https://www.linkedin.com/in/youssef-quorveno/` supplied by the owner.
 - **Location and availability:** blank — no verified claim.
-- ** OG / canonical URLs:** placeholder `https://example.invalid/` until a deployment domain is confirmed.
+- ** OG / canonical URLs:** `https://quorveno.vercel.app/` as requested by the owner.
 - **No fake buttons:** projects without a verified live URL or repo show no such link.
 
 ---

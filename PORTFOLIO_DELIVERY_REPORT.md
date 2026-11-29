@@ -143,7 +143,7 @@ The built site was served with `npx vite preview --host 127.0.0.1 --port 4173` a
 | Arabic → English persistence | Passed across reload |
 | CV-backed profile | Passed; headline, intro, Cairo location, role titles, dates, education and spoken languages render in EN and AR; no `tel:` link is present |
 | CV panel | Passed; two freelance roles with `03/2020 – Present` and `04/2018 – Present`, education and languages are shown from the CV without added claims |
-| Contact channels | Passed; the “Let’s build something real.” panel renders GitHub, the user-supplied LinkedIn profile and `mailto:topixyoussef@gmail.com` as three live `a` links in EN and AR, with no pending LinkedIn placeholder |
+| Contact channels | Passed; the “Let’s build something real.” panel renders GitHub, the user-supplied LinkedIn profile and `mailto:quorveno@gmail.com` as three live `a` links in EN and AR, with no pending LinkedIn placeholder |
 | Web3 skill group | Passed; the CV-backed card appears alongside the audit-backed groups with `Supplied CV` as evidence |
 | Sound toggle | Passed; enabled on first visit, toggle changes `on → off → on`, label and `aria-pressed` update, no sound on page load |
 | Music control | Passed; top-bar button toggles `aria-pressed` and label, and `localStorage 'portfolio.music.muted'` changes `off → on → off` |
@@ -218,8 +218,8 @@ The supplied CV resolved the name, public email, Cairo location, role, freelance
 1. **Website** — blank. A LinkedIn profile URL was supplied and added to both the contact CTA and the hub; LinkedIn redirects anonymous requests to an auth wall, so its contents were not independently fetched. No personal website URL was supplied.
 2. **Availability** — blank. The CV states freelance roles through “Present”; it does not state current availability for new work.
 3. **Phone** — present in the CV but intentionally omitted from the site by user choice.
-4. **Canonical / OG / Twitter URLs** — `https://example.invalid/` in `index.html`, `public/robots.txt` and `public/sitemap.xml`.
-5. **OG image** — `https://example.invalid/og-image.png`. No image was fabricated; supply a real 1200×630 image after deployment.
+4. **Canonical / OG / Twitter URLs** — `https://quorveno.vercel.app/` in `index.html`, `public/robots.txt` and `public/sitemap.xml`.
+5. **OG image** — `https://quorveno.vercel.app/og-image.png`. A real 1200×630 `og-image.png` is included in the deployment.
 6. **Report links** — the footer links to the two Markdown reports. Both are copied into `dist/`; verify them on the deployed domain.
 7. **Mind Kernel logo** — no official logo was found in the audited folders. Supply a real asset if you want it displayed; no placeholder was invented.
 
