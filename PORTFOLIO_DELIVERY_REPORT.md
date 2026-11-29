@@ -218,8 +218,8 @@ The supplied CV resolved the name, public email, Cairo location, role, freelance
 1. **Website** — blank. A LinkedIn profile URL was supplied and added to both the contact CTA and the hub; LinkedIn redirects anonymous requests to an auth wall, so its contents were not independently fetched. No personal website URL was supplied.
 2. **Availability** — blank. The CV states freelance roles through “Present”; it does not state current availability for new work.
 3. **Phone** — present in the CV but intentionally omitted from the site by user choice.
-4. **Canonical / OG / Twitter URLs** — `https://quorveno.vercel.app/` in `index.html`, `public/robots.txt` and `public/sitemap.xml`.
-5. **OG image** — `https://quorveno.vercel.app/og-image.png`. A real 1200×630 `og-image.png` is included in the deployment.
+4. **Canonical / OG / Twitter URLs** — `https://quorveno.github.io/` in `index.html`, `public/robots.txt` and `public/sitemap.xml`.
+5. **OG image** — `https://quorveno.github.io/og-image.png`. A real 1200×630 `og-image.png` is included in the deployment.
 6. **Report links** — the footer links to the two Markdown reports. Both are copied into `dist/`; verify them on the deployed domain.
 7. **Mind Kernel logo** — no official logo was found in the audited folders. Supply a real asset if you want it displayed; no placeholder was invented.
 

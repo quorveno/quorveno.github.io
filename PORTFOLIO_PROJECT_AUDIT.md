@@ -182,7 +182,7 @@ GitHub account `topixyoussef-lab` shows 17 public repositories. Repos connected 
 - **Email:** `quorveno@gmail.com` supplied by the owner.
 - **LinkedIn:** `https://www.linkedin.com/in/youssef-quorveno/` supplied by the owner.
 - **Location and availability:** blank — no verified claim.
-- ** OG / canonical URLs:** `https://quorveno.vercel.app/` as requested by the owner.
+- ** OG / canonical URLs:** `https://quorveno.github.io/` as the live canonical while `https://quorveno.vercel.app` is unavailable (revert when released).
 - **No fake buttons:** projects without a verified live URL or repo show no such link.
 
 ---
