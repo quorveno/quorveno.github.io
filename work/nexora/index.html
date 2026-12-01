@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>NEXORA — AI website intelligence by Youssef Quorveno (Quorveno)</title>
+    <meta name="description" content="NEXORA is a website audit product by Youssef Quorveno (Quorveno) that measures performance, SEO, accessibility, security, UX and content, and marks checks it cannot measure as unavailable." />
+    <meta name="author" content="Youssef Quorveno" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <link rel="canonical" href="https://quorveno.github.io/work/nexora/" />
+    <link rel="icon" type="image/png" sizes="48x48" href="/logo.png?v=3" />
+    <link rel="apple-touch-icon" href="/logo.png?v=3" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Quorveno" />
+    <meta property="og:title" content="NEXORA — AI website intelligence by Youssef Quorveno" />
+    <meta property="og:description" content="Six weighted audit layers computed from real responses, with unmeasurable checks marked unavailable instead of guessed." />
+    <meta property="og:url" content="https://quorveno.github.io/work/nexora/" />
+    <meta property="og:image" content="https://quorveno.github.io/screenshots/nexora-landing.png" />
+    <meta property="og:image:width" content="1440" />
+    <meta property="og:image:height" content="900" />
+    <meta property="og:image:alt" content="NEXORA AI website intelligence landing page" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://quorveno.github.io/screenshots/nexora-landing.png" />
+    <link rel="stylesheet" href="/work/work.css" />
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Person",
+          "@id": "https://quorveno.github.io/#person",
+          "name": "Youssef Quorveno",
+          "alternateName": ["Quorveno", "QURVENO", "Youssef Hany Erian", "يوسف هاني عريان"],
+          "url": "https://quorveno.github.io/",
+          "jobTitle": "Indie Game Developer & Software Creator",
+          "homeLocation": { "@type": "Place", "name": "Cairo, Egypt" }
+        },
+        {
+          "@type": "SoftwareApplication",
+          "@id": "https://quorveno.github.io/work/nexora/#project",
+          "name": "NEXORA",
+          "description": "A website intelligence product with six weighted audit layers — performance, SEO, accessibility, security, UX and content — computed from real HTTP responses, with unmeasurable checks marked unavailable.",
+          "url": "https://quorveno.github.io/work/nexora/",
+          "applicationCategory": "BusinessApplication",
+          "operatingSystem": "Web",
+          "datePublished": "2026",
+          "author": { "@id": "https://quorveno.github.io/#person" },
+          "creator": { "@id": "https://quorveno.github.io/#person" },
+          "keywords": "website audit, SEO, accessibility, performance, SSRF hardening, PostgreSQL",
+          "image": [
+            {
+              "@id": "https://quorveno.github.io/work/nexora/#primaryimage",
+              "@type": "ImageObject",
+              "contentUrl": "https://quorveno.github.io/screenshots/nexora-landing.png",
+              "width": 1440,
+              "height": 900,
+              "caption": "NEXORA AI website intelligence landing page"
+            }
+          ]
+        },
+        {
+          "@type": "WebPage",
+          "@id": "https://quorveno.github.io/work/nexora/#page",
+          "url": "https://quorveno.github.io/work/nexora/",
+          "name": "NEXORA — AI website intelligence by Youssef Quorveno",
+          "isPartOf": { "@id": "https://quorveno.github.io/#website" },
+          "about": { "@id": "https://quorveno.github.io/#person" },
+          "mainEntity": { "@id": "https://quorveno.github.io/work/nexora/#project" },
+          "primaryImageOfPage": { "@id": "https://quorveno.github.io/work/nexora/#primaryimage" },
+          "inLanguage": "en"
+        }
+      ]
+    }
+    </script>
+  </head>
+  <body>
+    <div class="wrap">
+      <nav class="topbar">
+        <a class="brand" href="/"><img src="/brand/logo-small.png" alt="Quorveno logo" width="28" height="28" /><span>Quorveno</span></a>
+        <a href="/work/">All project pages →</a>
+      </nav>
+
+      <main>
+        <p class="eyebrow">Web Platforms · 2026</p>
+        <h1>NEXORA</h1>
+        <p class="lede">Website intelligence that refuses to fake a measurement.</p>
+        <div class="meta">
+          <span class="chip is-accent">Flagship project</span>
+          <span class="chip">Live demo deployed</span>
+          <span class="chip">Score 82/100</span>
+          <span class="chip">Built by Youssef Quorveno</span>
+        </div>
+
+        <figure>
+          <img src="/screenshots/nexora-landing.png" alt="NEXORA landing page presenting AI website intelligence across performance, SEO and accessibility" width="1440" height="900" />
+          <figcaption>NEXORA explains what each layer measures before asking for a URL.</figcaption>
+        </figure>
+
+        <h2>What it is</h2>
+        <p>Six weighted audit layers — performance, SEO, accessibility, security, UX and content — computed from real responses, with unmeasurable checks marked unavailable.</p>
+
+        <h2>The problem</h2>
+        <p>Most “website scoring” tools produce confident numbers from thin data. A developer or client needs to know which checks actually ran and which could not be measured.</p>
+
+        <h2>The constraint</h2>
+        <p>A single HTTP request cannot measure color contrast or real Core Web Vitals. The product had to stay useful without pretending those checks happened.</p>
+
+        <h2>Approach</h2>
+        <p>I built a deterministic engine over the live HTML, headers, robots.txt, sitemap and sampled links, then layered optional AI narrative on top. Unconfigured integrations report themselves as off.</p>
+
+        <h2>Engineering decisions</h2>
+        <div class="grid">
+          <div class="card"><h3>Unavailable is a valid result</h3><p>Checks needing a rendered browser are reported as unavailable instead of guessed.</p></div>
+          <div class="card"><h3>Published weights</h3><p>Performance, security and SEO each carry 0.20; accessibility and UX 0.15; content 0.10.</p></div>
+          <div class="card"><h3>Honest integrations</h3><p>Payments, AI and email become explicitly unavailable when not configured instead of showing a broken checkout.</p></div>
+          <div class="card"><h3>SSRF-hardened fetching</h3><p>Protocols, credentials, hostnames and DNS resolution are validated at every hop.</p></div>
+        </div>
+
+        <h2>Stack</h2>
+        <ul class="tags">
+          <li>Next.js App Router</li><li>React</li><li>TypeScript strict</li><li>Tailwind 4</li><li>PostgreSQL via pg</li><li>Zod</li><li>Vercel</li>
+        </ul>
+
+        <h2>Honest status</h2>
+        <p>The demo is deployed and was fetched and verified. No automated test files were found in the project folder, which means availability is verified but not the correctness of every check. The engine is a large module that would benefit from decomposition.</p>
+
+        <div class="actions">
+          <a class="btn primary" href="https://nexora-app-lemon.vercel.app/features" target="_blank" rel="noreferrer noopener">Open live demo ↗</a>
+          <a class="btn" href="/#/case/nexora">Read the full case study →</a>
+          <a class="btn" href="/">Back to portfolio</a>
+        </div>
+      </main>
+
+      <footer>
+        <p>Youssef Quorveno — indie game developer and software creator in Cairo, Egypt. <a href="/work/">More project pages</a> · <a href="https://github.com/quorveno">GitHub</a> · <a href="https://www.linkedin.com/in/quorveno/">LinkedIn</a></p>
+      </footer>
+    </div>
+  </body>
+</html>

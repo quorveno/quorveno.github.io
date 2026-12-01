@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>NEXPLAY — browser 3D game platform by Youssef Quorveno (Quorveno)</title>
+    <meta name="description" content="NEXPLAY is a browser 3D game platform and studio by Youssef Quorveno (Quorveno): a custom NEXSCRIPT language, graph editor, physics runtime and MediaPipe motion capture." />
+    <meta name="author" content="Youssef Quorveno" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <link rel="canonical" href="https://quorveno.github.io/work/nexplay/" />
+    <link rel="icon" type="image/png" sizes="48x48" href="/logo.png?v=3" />
+    <link rel="apple-touch-icon" href="/logo.png?v=3" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Quorveno" />
+    <meta property="og:title" content="NEXPLAY — browser 3D game platform by Youssef Quorveno" />
+    <meta property="og:description" content="A studio for building and publishing browser games: custom NEXSCRIPT language, graph editor, 3D runtime with physics, and hand/face/pose motion capture." />
+    <meta property="og:url" content="https://quorveno.github.io/work/nexplay/" />
+    <meta property="og:image" content="https://quorveno.github.io/screenshots/nexplay-runtime.png" />
+    <meta property="og:image:width" content="917" />
+    <meta property="og:image:height" content="397" />
+    <meta property="og:image:alt" content="NEXPLAY 3D runtime rendering a browser game scene" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://quorveno.github.io/screenshots/nexplay-runtime.png" />
+    <link rel="stylesheet" href="/work/work.css" />
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Person",
+          "@id": "https://quorveno.github.io/#person",
+          "name": "Youssef Quorveno",
+          "alternateName": ["Quorveno", "QURVENO", "Youssef Hany Erian", "يوسف هاني عريان"],
+          "url": "https://quorveno.github.io/",
+          "jobTitle": "Indie Game Developer & Software Creator",
+          "homeLocation": { "@type": "Place", "name": "Cairo, Egypt" }
+        },
+        {
+          "@type": "SoftwareApplication",
+          "@id": "https://quorveno.github.io/work/nexplay/#project",
+          "name": "NEXPLAY",
+          "description": "A browser 3D game platform with its own NEXSCRIPT scripting language, a visual graph editor, a three.js runtime with physics and skeletal characters, and MediaPipe hand/face/pose motion capture.",
+          "url": "https://quorveno.github.io/work/nexplay/",
+          "applicationCategory": "GameApplication",
+          "operatingSystem": "Web",
+          "datePublished": "2026",
+          "author": { "@id": "https://quorveno.github.io/#person" },
+          "creator": { "@id": "https://quorveno.github.io/#person" },
+          "keywords": "browser game engine, three.js, NEXSCRIPT, motion capture, visual scripting",
+          "image": [
+            {
+              "@id": "https://quorveno.github.io/work/nexplay/#primaryimage",
+              "@type": "ImageObject",
+              "contentUrl": "https://quorveno.github.io/screenshots/nexplay-runtime.png",
+              "width": 917,
+              "height": 397,
+              "caption": "NEXPLAY 3D runtime rendering a browser game scene"
+            }
+          ]
+        },
+        {
+          "@type": "WebPage",
+          "@id": "https://quorveno.github.io/work/nexplay/#page",
+          "url": "https://quorveno.github.io/work/nexplay/",
+          "name": "NEXPLAY — browser 3D game platform by Youssef Quorveno",
+          "isPartOf": { "@id": "https://quorveno.github.io/#website" },
+          "about": { "@id": "https://quorveno.github.io/#person" },
+          "mainEntity": { "@id": "https://quorveno.github.io/work/nexplay/#project" },
+          "primaryImageOfPage": { "@id": "https://quorveno.github.io/work/nexplay/#primaryimage" },
+          "inLanguage": "en"
+        }
+      ]
+    }
+    </script>
+  </head>
+  <body>
+    <div class="wrap">
+      <nav class="topbar">
+        <a class="brand" href="/"><img src="/brand/logo-small.png" alt="Quorveno logo" width="28" height="28" /><span>Quorveno</span></a>
+        <a href="/work/">All project pages →</a>
+      </nav>
+
+      <main>
+        <p class="eyebrow">3D &amp; Interactive · 2026</p>
+        <h1>NEXPLAY</h1>
+        <p class="lede">A browser 3D game platform with its own scripting language.</p>
+        <div class="meta">
+          <span class="chip is-accent">Flagship project</span>
+          <span class="chip">Live NEXSTUDIO editor</span>
+          <span class="chip">Score 84/100</span>
+          <span class="chip">Built by Youssef Quorveno</span>
+        </div>
+
+        <figure>
+          <img src="/screenshots/nexplay-runtime.png" alt="NEXPLAY 3D runtime rendering a browser game scene with physics and skeletal characters" width="917" height="397" />
+          <figcaption>The NEXPLAY 3D runtime: physics, skeletal animation and audio emitters running in the browser.</figcaption>
+        </figure>
+
+        <h2>What it is</h2>
+        <p>A studio for building and publishing browser games: custom NEXSCRIPT language, graph editor, 3D runtime with physics and skeletal characters, plus hand/face/pose motion capture.</p>
+
+        <h2>The problem</h2>
+        <p>Building a game in a browser usually means either dragging blocks with a fixed ceiling or writing a full engine from scratch. I wanted an authoring path that could grow from text to visual scripting without replacing the runtime.</p>
+
+        <h2>The constraint</h2>
+        <p>The language core, editor, viewport and capture systems had to stay independent enough to test, while still sharing one operation registry so generated code and visual nodes produce the same result.</p>
+
+        <h2>Approach</h2>
+        <p>I separated pure <code>src/lib</code> modules from the Next.js host, wrote a lexer/parser/interpreter for NEXSCRIPT, drove both text and graph editors from the same NEXCORE registry, and exposed the 3D engine through a typed host API.</p>
+
+        <h2>Engineering decisions</h2>
+        <div class="grid">
+          <div class="card"><h3>Pure core, thin host</h3><p>The NEXCORE modules deliberately avoid React and three imports, so language and graph logic can be tested without a browser.</p></div>
+          <div class="card"><h3>One registry, two editors</h3><p>Text and visual authoring both compile through the same operation registry, preventing the two paths from diverging.</p></div>
+          <div class="card"><h3>Consent-aware AI keys</h3><p>AI chat uses server-side session-key and status routes rather than shipping a provider key to the client.</p></div>
+        </div>
+
+        <h2>Stack</h2>
+        <ul class="tags">
+          <li>Next.js 16 App Router</li><li>React 19</li><li>TypeScript</li><li>three.js</li><li>MediaPipe Tasks Vision</li><li>XYFlow</li><li>CodeMirror 6</li><li>Tailwind 4</li>
+        </ul>
+
+        <h2>Honest status</h2>
+        <p>The NEXSTUDIO editor is deployed and the local build is active. 54 test files with roughly 923 test/it call sites were found statically; I did not execute them during the last audit. Some modules remain intentionally large, which I list as a trade-off rather than a finished refactor.</p>
+
+        <div class="actions">
+          <a class="btn primary" href="https://nexstudio-theta.vercel.app/studio" target="_blank" rel="noreferrer noopener">Open NEXSTUDIO ↗</a>
+          <a class="btn" href="/#/case/nexplay">Read the full case study →</a>
+          <a class="btn" href="/">Back to portfolio</a>
+        </div>
+      </main>
+
+      <footer>
+        <p>Youssef Quorveno — indie game developer and software creator in Cairo, Egypt. <a href="/work/">More project pages</a> · <a href="https://github.com/quorveno">GitHub</a> · <a href="https://www.youtube.com/@YoussefQuorveno">YouTube</a></p>
+      </footer>
+    </div>
+  </body>
+</html>
