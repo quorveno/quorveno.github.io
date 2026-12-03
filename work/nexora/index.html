@@ -72,6 +72,44 @@
           "mainEntity": { "@id": "https://quorveno.github.io/work/nexora/#project" },
           "primaryImageOfPage": { "@id": "https://quorveno.github.io/work/nexora/#primaryimage" },
           "inLanguage": "en"
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://quorveno.github.io/work/nexora/#breadcrumb",
+          "itemListElement": [
+            { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://quorveno.github.io/" },
+            { "@type": "ListItem", "position": 2, "name": "Work", "item": "https://quorveno.github.io/work/" },
+            { "@type": "ListItem", "position": 3, "name": "NEXORA", "item": "https://quorveno.github.io/work/nexora/" }
+          ]
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "https://quorveno.github.io/work/nexora/#faq",
+          "url": "https://quorveno.github.io/work/nexora/",
+          "isPartOf": { "@id": "https://quorveno.github.io/#website" },
+          "about": { "@id": "https://quorveno.github.io/work/nexora/#project" },
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "How are the six NEXORA audit layers weighted?",
+              "acceptedAnswer": { "@type": "Answer", "text": "Performance, security and SEO each carry 0.20; accessibility and UX carry 0.15; content carries 0.10. The weights are a published constant in the engine." }
+            },
+            {
+              "@type": "Question",
+              "name": "Why do some NEXORA checks show as unavailable?",
+              "acceptedAnswer": { "@type": "Answer", "text": "Some checks need a rendered browser or real field data. A single HTTP request cannot measure color contrast or real Core Web Vitals, so NEXORA reports those as unavailable instead of guessing." }
+            },
+            {
+              "@type": "Question",
+              "name": "Is the NEXORA live demo connected to payments?",
+              "acceptedAnswer": { "@type": "Answer", "text": "Integrations such as payments, AI narrative and email only activate when configured; otherwise they state that they are off rather than showing a broken checkout." }
+            },
+            {
+              "@type": "Question",
+              "name": "How does NEXORA avoid scanning internal networks?",
+              "acceptedAnswer": { "@type": "Answer", "text": "The fetch layer validates protocols, credentials, hostnames and DNS resolution on every hop, blocking private hosts and per-hop DNS rebinding." }
+            }
+          ]
         }
       ]
     }
@@ -85,6 +123,12 @@
       </nav>
 
       <main>
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+          <a href="/">Home</a> <span aria-hidden="true">/</span>
+          <a href="/work/">Work</a> <span aria-hidden="true">/</span>
+          <span aria-current="page">NEXORA</span>
+        </nav>
+
         <p class="eyebrow">Web Platforms · 2026</p>
         <h1>NEXORA</h1>
         <p class="lede">Website intelligence that refuses to fake a measurement.</p>
@@ -118,6 +162,54 @@
           <div class="card"><h3>Published weights</h3><p>Performance, security and SEO each carry 0.20; accessibility and UX 0.15; content 0.10.</p></div>
           <div class="card"><h3>Honest integrations</h3><p>Payments, AI and email become explicitly unavailable when not configured instead of showing a broken checkout.</p></div>
           <div class="card"><h3>SSRF-hardened fetching</h3><p>Protocols, credentials, hostnames and DNS resolution are validated at every hop.</p></div>
+        </div>
+
+        <h2>Inside the build</h2>
+        <p><code>src/lib/analysis/url-guard.ts</code> blocks private hosts and per-hop DNS rebinding. <code>engine.ts</code> contains roughly 45 checks and the published <code>CATEGORY_WEIGHTS</code> constant. <code>store.ts</code> is the user-scoped data-access boundary, and authentication uses scrypt passwords with hashed session tokens.</p>
+
+        <h2>What is built</h2>
+        <p>A real audit engine, the SSRF guard, scored reports, shareable links, a PDF route, competitor comparison, hashed sessions, scrypt authentication and a pricing page that states clearly when billing is not connected.</p>
+
+        <h2>Hard problems</h2>
+        <p>Hardening a fetcher that accepts arbitrary public URLs means validating protocols, credentials, hostnames and DNS resolution at every hop. The engine is also a large single module that would benefit from decomposition — an honest limitation, not a finished refactor.</p>
+
+        <h2>Testing and evidence</h2>
+        <p>No automated test files were found in this folder. The live deployment was fetched and verified on 2026-11-28, which confirms availability, not the correctness of every check.</p>
+        <ul class="plain">
+          <li><code>src/lib/analysis/engine.ts:1416</code> — the published category weights.</li>
+          <li><code>src/lib/analysis/url-guard.ts</code> — SSRF and private-host defenses.</li>
+          <li><code>src/lib/auth/password.ts</code> — scrypt password hashing.</li>
+          <li><code>src/lib/store.ts</code> — user-scoped data access.</li>
+        </ul>
+
+        <h2>What I learned</h2>
+        <p>Honest limitations can be a product feature. Marking a check “unavailable” earns more trust than inventing a score, and it forces the engine to document what it truly measures.</p>
+
+        <h2>Questions</h2>
+        <div class="faq">
+          <details>
+            <summary>How are the six audit layers weighted?</summary>
+            <p>Performance, security and SEO each carry 0.20; accessibility and UX carry 0.15; content carries 0.10. The weights are a published constant in the engine, not hidden scoring.</p>
+          </details>
+          <details>
+            <summary>Why do some checks show as unavailable?</summary>
+            <p>Some checks need a rendered browser or real field data. A single HTTP request cannot measure color contrast or real Core Web Vitals, so NEXORA reports those as unavailable instead of guessing a number.</p>
+          </details>
+          <details>
+            <summary>Is the live demo connected to payments?</summary>
+            <p>The demo is deployed and was verified. Integrations such as payments, AI narrative and email only activate when configured; otherwise they state that they are off rather than showing a broken checkout.</p>
+          </details>
+          <details>
+            <summary>How does NEXORA avoid being abused to scan internal networks?</summary>
+            <p>The fetch layer validates protocols, credentials, hostnames and DNS resolution on every hop, blocking private hosts and per-hop DNS rebinding.</p>
+          </details>
+        </div>
+
+        <h2>Related projects</h2>
+        <div class="related">
+          <a href="/work/axon-desktop/"><strong>AXON Desktop</strong><span>A local-first AI agent with a consent-based control plane.</span></a>
+          <a href="/work/nexplay/"><strong>NEXPLAY</strong><span>A browser 3D game platform with its own scripting language.</span></a>
+          <a href="/work/steadfast/"><strong>Steadfast</strong><span>A recovery community with fail-closed safety.</span></a>
         </div>
 
         <h2>Stack</h2>

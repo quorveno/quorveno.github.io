@@ -3,7 +3,7 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://quorveno.github.io/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <image:image>
@@ -14,10 +14,40 @@
       <image:loc>https://quorveno.github.io/logo.png</image:loc>
       <image:title>Quorveno logo</image:title>
     </image:image>
+    <image:image>
+      <image:loc>https://quorveno.github.io/screenshots/axon-chat.png</image:loc>
+      <image:title>AXON Desktop streaming chat</image:title>
+      <image:caption>Workspace-scoped context and approval gates.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://quorveno.github.io/screenshots/axon-capabilities.png</image:loc>
+      <image:title>AXON Desktop capability proposals</image:title>
+      <image:caption>Guarded agent tools awaiting approval.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://quorveno.github.io/screenshots/axon-terminal.png</image:loc>
+      <image:title>AXON Desktop internal terminal</image:title>
+      <image:caption>Tokenized command execution with no shell.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://quorveno.github.io/screenshots/nexplay-runtime.png</image:loc>
+      <image:title>NEXPLAY 3D runtime</image:title>
+      <image:caption>Physics, skeletal animation and audio emitters in the browser.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://quorveno.github.io/screenshots/nexora-landing.png</image:loc>
+      <image:title>NEXORA website intelligence</image:title>
+      <image:caption>Six weighted audit layers with honest unavailable states.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://quorveno.github.io/screenshots/steadfast-landing.png</image:loc>
+      <image:title>Steadfast recovery community</image:title>
+      <image:caption>Recovery tracks, daily tasks and streaks.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://quorveno.github.io/work/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -39,7 +69,7 @@
   </url>
   <url>
     <loc>https://quorveno.github.io/work/axon-desktop/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <image:image>
@@ -60,7 +90,7 @@
   </url>
   <url>
     <loc>https://quorveno.github.io/work/nexplay/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <image:image>
@@ -71,7 +101,7 @@
   </url>
   <url>
     <loc>https://quorveno.github.io/work/nexora/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <image:image>
@@ -82,7 +112,7 @@
   </url>
   <url>
     <loc>https://quorveno.github.io/work/steadfast/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <image:image>
@@ -93,7 +123,7 @@
   </url>
   <url>
     <loc>https://quorveno.github.io/youssef-hany-erian/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <image:image>

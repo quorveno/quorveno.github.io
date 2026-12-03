@@ -86,6 +86,44 @@
           "mainEntity": { "@id": "https://quorveno.github.io/work/axon-desktop/#project" },
           "primaryImageOfPage": { "@id": "https://quorveno.github.io/work/axon-desktop/#primaryimage" },
           "inLanguage": "en"
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://quorveno.github.io/work/axon-desktop/#breadcrumb",
+          "itemListElement": [
+            { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://quorveno.github.io/" },
+            { "@type": "ListItem", "position": 2, "name": "Work", "item": "https://quorveno.github.io/work/" },
+            { "@type": "ListItem", "position": 3, "name": "AXON Desktop", "item": "https://quorveno.github.io/work/axon-desktop/" }
+          ]
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "https://quorveno.github.io/work/axon-desktop/#faq",
+          "url": "https://quorveno.github.io/work/axon-desktop/",
+          "isPartOf": { "@id": "https://quorveno.github.io/#website" },
+          "about": { "@id": "https://quorveno.github.io/work/axon-desktop/#project" },
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Can I download AXON Desktop?",
+              "acceptedAnswer": { "@type": "Answer", "text": "Not yet. It is a working local build with the installer configured, but there is no public download. This page documents the interface and architecture instead." }
+            },
+            {
+              "@type": "Question",
+              "name": "Why does the agent need approval before editing files?",
+              "acceptedAnswer": { "@type": "Answer", "text": "An agent with real file access is dangerous by default. File tools are root-checked, mutations pass an approval gate, and the renderer reaches privileged work only through one typed bridge." }
+            },
+            {
+              "@type": "Question",
+              "name": "Does AXON train on contributors' machines?",
+              "acceptedAnswer": { "@type": "Answer", "text": "Contributor nodes train only under explicit consent with hashed lease tokens, and they are kept outside the production inference path." }
+            },
+            {
+              "@type": "Question",
+              "name": "What is AXON built with?",
+              "acceptedAnswer": { "@type": "Answer", "text": "Electron 33, React 18, TypeScript strict, Vite 5 and Zustand on the desktop app, with Supabase and PostgreSQL for the distributed layer; the control plane uses Next.js 14, jose and BullMQ." }
+            }
+          ]
         }
       ]
     }
@@ -99,6 +137,12 @@
       </nav>
 
       <main>
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+          <a href="/">Home</a> <span aria-hidden="true">/</span>
+          <a href="/work/">Work</a> <span aria-hidden="true">/</span>
+          <span aria-current="page">AXON Desktop</span>
+        </nav>
+
         <p class="eyebrow">Developer Tools · 2026</p>
         <h1>AXON Desktop</h1>
         <p class="lede">A local-first AI agent with a consent-based distributed control plane.</p>
@@ -143,6 +187,55 @@
           <img src="/screenshots/axon-terminal.png" alt="AXON Desktop internal terminal executing a tokenized command without a shell" width="1440" height="900" loading="lazy" />
           <figcaption>The internal terminal runs tokenized commands with no shell, output caps and an approval step.</figcaption>
         </figure>
+
+        <h2>Inside the build</h2>
+        <p><code>src/main/main.ts</code> hosts roughly 47 sender checks and path-root guards. <code>src/preload/preload.ts</code> exposes exactly one <code>electronAPI</code> object, and <code>src/main/ai/service.ts</code> runs at most eight tool iterations before returning control. The distributed side lives in Next.js route handlers and domain modules, with <code>supabase/migrations/002_functions_and_rls.sql</code> and <code>003_fix_critical_security.sql</code> carrying the atomic claim, reserve and settle logic plus hashed lease tokens.</p>
+
+        <h2>What is built</h2>
+        <p>Streaming chat, workspace browsing and diffs, capability proposals, an internal terminal, a GitHub connection flow, an audit trail, theming, a command palette, local retrieval over the workspace, and governed Brain Lab experiments. The control plane adds 17 API route handlers for contributor onboarding, heartbeats, scheduling, training jobs, token reserve and settle, the usage ledger and billing.</p>
+
+        <h2>Hard problems</h2>
+        <p>Retrofitting governance into an agent loop meant tracking consent, dataset curation, adapter promotion and rollback without losing the audit trail. On the distributed side, token settlement had to survive concurrent claims through SQL-level invariants and careful migration ordering. The main process grew large — an acknowledged trade-off, not a finished refactor.</p>
+
+        <h2>Testing and evidence</h2>
+        <p>Roughly 39 test files exist under <code>tests/</code>, and a committed phase report documents 234 tests plus a renderer build while also recording a failing lint gate with 182 problems. The distributed side is covered by Jest unit, integration, concurrency and security-regression configs plus a network lifecycle simulation script. I did not run either suite during the last audit.</p>
+        <ul class="plain">
+          <li><code>src/main/main.ts:357</code> — context isolation, sandbox and web security enabled.</li>
+          <li><code>src/preload/preload.ts:393</code> — a single contextBridge surface.</li>
+          <li><code>src/main/ai/service.ts:25</code> — the bounded tool-loop constant.</li>
+          <li><code>supabase/migrations/002_functions_and_rls.sql</code> — atomic SQL functions and RLS.</li>
+          <li><code>docs/PHASE6_3_TEST_REPORT.md</code> — test counts and the lint gap, recorded on purpose.</li>
+        </ul>
+
+        <h2>What I learned</h2>
+        <p>Safety features are architecture, not decoration. Context isolation, sender validation, symlink-aware path checks and shell-free execution only hold when they are applied at every boundary. A consent-based compute network is likewise a database design problem first: UI-level checks are not enough when money-like state and shared compute are involved.</p>
+
+        <h2>Questions</h2>
+        <div class="faq">
+          <details>
+            <summary>Can I download AXON Desktop?</summary>
+            <p>Not yet. It is a working local build with the installer configured, but there is no public download. This page documents the interface and the architecture instead of linking a build that does not exist.</p>
+          </details>
+          <details>
+            <summary>Why does the agent need approval before editing files?</summary>
+            <p>Because an agent with real file access is dangerous by default. File tools are root-checked, mutations pass an approval gate, and the renderer never receives privileged access directly — it talks through one typed bridge.</p>
+          </details>
+          <details>
+            <summary>Does AXON train on contributors' machines?</summary>
+            <p>Contributor nodes train only under explicit consent with hashed lease tokens, and they are deliberately kept outside the production inference path.</p>
+          </details>
+          <details>
+            <summary>What is AXON built with?</summary>
+            <p>Electron 33, React 18, TypeScript strict, Vite 5 and Zustand on the desktop app, with Supabase/PostgreSQL for the distributed layer. The control plane uses Next.js 14, jose and BullMQ.</p>
+          </details>
+        </div>
+
+        <h2>Related projects</h2>
+        <div class="related">
+          <a href="/work/nexplay/"><strong>NEXPLAY</strong><span>A browser 3D game platform with its own scripting language.</span></a>
+          <a href="/work/nexora/"><strong>NEXORA</strong><span>Website intelligence that refuses to fake a measurement.</span></a>
+          <a href="/work/steadfast/"><strong>Steadfast</strong><span>A recovery community with fail-closed safety.</span></a>
+        </div>
 
         <h2>Stack</h2>
         <ul class="tags">

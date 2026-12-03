@@ -72,6 +72,44 @@
           "mainEntity": { "@id": "https://quorveno.github.io/work/nexplay/#project" },
           "primaryImageOfPage": { "@id": "https://quorveno.github.io/work/nexplay/#primaryimage" },
           "inLanguage": "en"
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://quorveno.github.io/work/nexplay/#breadcrumb",
+          "itemListElement": [
+            { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://quorveno.github.io/" },
+            { "@type": "ListItem", "position": 2, "name": "Work", "item": "https://quorveno.github.io/work/" },
+            { "@type": "ListItem", "position": 3, "name": "NEXPLAY", "item": "https://quorveno.github.io/work/nexplay/" }
+          ]
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "https://quorveno.github.io/work/nexplay/#faq",
+          "url": "https://quorveno.github.io/work/nexplay/",
+          "isPartOf": { "@id": "https://quorveno.github.io/#website" },
+          "about": { "@id": "https://quorveno.github.io/work/nexplay/#project" },
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "What is NEXSCRIPT?",
+              "acceptedAnswer": { "@type": "Answer", "text": "NEXPLAY's own scripting language, with a hand-written lexer, parser and interpreter. Text and visual graph authoring both compile through the same NEXCORE operation registry." }
+            },
+            {
+              "@type": "Question",
+              "name": "Can I try the NEXPLAY editor?",
+              "acceptedAnswer": { "@type": "Answer", "text": "Yes. The NEXSTUDIO editor is deployed and the local build is active; the project page links the live studio. The wider platform remains an active local build." }
+            },
+            {
+              "@type": "Question",
+              "name": "Does NEXPLAY run on mobile browsers?",
+              "acceptedAnswer": { "@type": "Answer", "text": "The runtime targets the browser through three.js and WebGL, and motion capture uses MediaPipe Tasks Vision. Performance depends on device and scene complexity, so phones are not the reference target for heavy scenes." }
+            },
+            {
+              "@type": "Question",
+              "name": "How is motion capture handled?",
+              "acceptedAnswer": { "@type": "Answer", "text": "MediaPipe provides face, hand and pose input, and a retargeting layer maps that captured motion onto NEXPLAY's skeletal characters." }
+            }
+          ]
         }
       ]
     }
@@ -85,6 +123,12 @@
       </nav>
 
       <main>
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+          <a href="/">Home</a> <span aria-hidden="true">/</span>
+          <a href="/work/">Work</a> <span aria-hidden="true">/</span>
+          <span aria-current="page">NEXPLAY</span>
+        </nav>
+
         <p class="eyebrow">3D &amp; Interactive · 2026</p>
         <h1>NEXPLAY</h1>
         <p class="lede">A browser 3D game platform with its own scripting language.</p>
@@ -117,6 +161,55 @@
           <div class="card"><h3>Pure core, thin host</h3><p>The NEXCORE modules deliberately avoid React and three imports, so language and graph logic can be tested without a browser.</p></div>
           <div class="card"><h3>One registry, two editors</h3><p>Text and visual authoring both compile through the same operation registry, preventing the two paths from diverging.</p></div>
           <div class="card"><h3>Consent-aware AI keys</h3><p>AI chat uses server-side session-key and status routes rather than shipping a provider key to the client.</p></div>
+        </div>
+
+        <h2>Inside the build</h2>
+        <p><code>src/lib/nexcore</code> holds the operation registry, graph model and compiler. <code>src/lib/engine3d</code> holds physics, animation, skeletal characters and audio emitters. <code>src/lib/nexmotion</code> handles MediaPipe face, hand and pose input plus retargeting. Studio state is serialized and tested in <code>scripts/*.test.ts</code>, and published worlds use a file-backed store with atomic rename.</p>
+
+        <h2>What is built</h2>
+        <p>A studio editor and viewport, NEXSCRIPT tooling, a graph canvas, the 3D runtime, mesh-editing data, the GameFlow editor, motion capture and retargeting, AI authoring routes, local profiles, progress tracking and published worlds.</p>
+
+        <h2>Hard problems</h2>
+        <p>Retargeting captured motion onto skeletal characters, and keeping a large studio editor responsive, were the hardest parts. Several modules remain intentionally large — I list that as a trade-off, not as a finished refactor.</p>
+
+        <h2>Testing and evidence</h2>
+        <p>54 test files under <code>scripts/</code> with roughly 923 <code>test</code>/<code>it</code> call sites were found statically, plus a test runner. I did not execute them during the last audit, and older docs that quote 26/26 are stale relative to the current tree.</p>
+        <ul class="plain">
+          <li><code>src/lib/nexscript/interpreter.ts</code> — the NEXSCRIPT interpreter.</li>
+          <li><code>src/lib/nexcore/ops.ts</code> — the shared operation registry used by both editors.</li>
+          <li><code>src/lib/engine3d/runtime3d.ts</code> — a dependency-injected 3D runtime.</li>
+          <li><code>src/lib/nexmotion/retarget.ts</code> — the motion retargeting engine.</li>
+          <li><code>scripts/meshEdit.test.ts</code> — a test file present in the tree, not executed in the audit.</li>
+        </ul>
+
+        <h2>What I learned</h2>
+        <p>A creator tool lives or dies by its core abstraction. Keeping the operation registry pure made it possible to add text, graph and AI authoring without rewriting the runtime each time.</p>
+
+        <h2>Questions</h2>
+        <div class="faq">
+          <details>
+            <summary>What is NEXSCRIPT?</summary>
+            <p>It is the platform's own scripting language, with a hand-written lexer, parser and interpreter. Text and visual graph authoring both compile through the same NEXCORE operation registry, so the two paths produce the same result.</p>
+          </details>
+          <details>
+            <summary>Can I try the editor?</summary>
+            <p>Yes. The NEXSTUDIO editor is deployed and the local build is active; the button below opens the live studio. The broader platform beyond the editor is still an active local build.</p>
+          </details>
+          <details>
+            <summary>Does NEXPLAY run on mobile browsers?</summary>
+            <p>The runtime targets the browser through three.js and WebGL, and motion capture uses MediaPipe Tasks Vision. Performance depends on the device and scene complexity, so a phone is not the reference target for heavy scenes.</p>
+          </details>
+          <details>
+            <summary>How is motion capture handled?</summary>
+            <p>MediaPipe provides face, hand and pose input, and a retargeting layer maps that captured motion onto the platform's skeletal characters.</p>
+          </details>
+        </div>
+
+        <h2>Related projects</h2>
+        <div class="related">
+          <a href="/work/axon-desktop/"><strong>AXON Desktop</strong><span>A local-first AI agent with a consent-based control plane.</span></a>
+          <a href="/work/nexora/"><strong>NEXORA</strong><span>Website intelligence that refuses to fake a measurement.</span></a>
+          <a href="/work/steadfast/"><strong>Steadfast</strong><span>A recovery community with fail-closed safety.</span></a>
         </div>
 
         <h2>Stack</h2>
